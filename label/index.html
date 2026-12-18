@@ -47,7 +47,7 @@ function show(){
     } else if(parts.length === 4){
       h += '<div class="row">流水號：' + parts[3] + '</div>';
     }
-    h += '<div id="inv" style="font-size:1.3em;font-weight:bold;margin-top:12px">即時庫存總量：讀取中…</div>';
+    h += '<div id="inv" style="font-size:1.3em;font-weight:bold;margin-top:12px">V3.1 即時庫存總量：讀取中…</div>';
     info.innerHTML = h;
     loadInv(enc);
   } else {
@@ -63,16 +63,16 @@ function loadInv(enc){
   const render = () => {
     const it = INV && INV.items ? INV.items[enc] : null;
     if(it){
-      el.innerHTML = '即時庫存總量：' + it.qty + ' ' + it.unit +
+      el.innerHTML = 'V3.1 即時庫存總量：' + it.qty + ' ' + it.unit +
         '<div style="font-size:0.55em;font-weight:normal;color:#666;margin-top:4px">資料來源：V3.1 正式即時庫存・' + INV.generated_at + ' 更新</div>';
     } else {
-      el.innerHTML = '即時庫存總量：尚未接上' +
+      el.innerHTML = 'V3.1 即時庫存總量：尚未接上' +
         '<div style="font-size:0.55em;font-weight:normal;color:#666;margin-top:4px">此品項不在即時庫存納管範圍（目前僅肉品與指定凍品）</div>';
     }
   };
   if(INV){ render(); return; }
   fetch('inventory.json', {cache:'no-store'}).then(r => r.json()).then(j => { INV = j; render(); })
-    .catch(() => { el.textContent = '即時庫存總量：讀取失敗'; });
+    .catch(() => { el.textContent = 'V3.1 即時庫存總量：讀取失敗'; });
 }
 box.addEventListener('change', show);
 box.addEventListener('keydown', e => { if(e.key==='Enter'){ show(); }});
